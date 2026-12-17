@@ -1,0 +1,10 @@
+{
+    "collection": "",
+    "mods": [
+        "COLLE_ICI_LES_IDS_WORKSHOP"
+    ],
+    "mon_mod": "ID_WORKSHOP_DE_BANDITSINTHECASTLE",
+    "message": "Mod mis a jour : relancez le launcher DayZ pour le telecharger avant de vous connecter.",
+    "mention": "",
+    "mention_si_mon_mod": "@here Le pack BanditsInTheCastle vient d'etre mis a jour !"
+}
