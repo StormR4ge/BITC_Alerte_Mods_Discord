@@ -1,0 +1,30 @@
+name: Verification des mods du Workshop
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mods
+  cancel-in-progress: false
+
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifier les mods
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 verif_mods.py
+      - name: Enregistrer l'etat
+        run: |
+          git config user.name "workshop-bot"
+          git config user.email "workshop-bot@users.noreply.github.com"
+          git add etat.json
+          git diff --cached --quiet || (git commit -m "etat des mods" && git push)
