@@ -12,6 +12,10 @@ concurrency:
   group: mods
   cancel-in-progress: false
 
+defaults:
+  run:
+    working-directory: BITC_Alerte_Mods_Discord
+
 jobs:
   verif:
     runs-on: ubuntu-latest
